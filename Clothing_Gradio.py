@@ -8,7 +8,7 @@ if not api_key:
     raise ValueError("GEMINI_API_KEY environment variable is not set")
 
 genai.configure(api_key=api_key)
-model = genai.GenerativeModel("gemini-1.5-flash-latest")
+model = genai.GenerativeModel("Gemini 2.5 Flash")
 
 def recommend_clothes(body_shape, height, gender, size):
     prompt = (
