@@ -1,6 +1,10 @@
 import gradio as gr
-import google.genai as genai
+import google.generativeai as genai
 import os
+import warnings
+
+# Suppress the deprecation warning from google.generativeai
+warnings.filterwarnings('ignore', category=FutureWarning)
 
 # Get API key from environment variable
 api_key = os.getenv("GEMINI_API_KEY")
@@ -8,7 +12,7 @@ if not api_key:
     raise ValueError("GEMINI_API_KEY environment variable is not set")
 
 genai.configure(api_key=api_key)
-model = genai.models.GenerativeModel(model_name="gemini-2.5-flash")
+model = genai.GenerativeModel("gemini-2.5-flash")
 
 def recommend_clothes(body_shape, height, gender, size):
     prompt = (
