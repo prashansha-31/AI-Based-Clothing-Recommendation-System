@@ -1,5 +1,5 @@
 import gradio as gr
-import google.generativeai as genai
+import google.genai as genai
 import os
 
 # Get API key from environment variable
@@ -8,7 +8,7 @@ if not api_key:
     raise ValueError("GEMINI_API_KEY environment variable is not set")
 
 genai.configure(api_key=api_key)
-model = genai.GenerativeModel("gemini-2.5-flash")
+model = genai.models.GenerativeModel(model_name="gemini-2.5-flash")
 
 def recommend_clothes(body_shape, height, gender, size):
     prompt = (
